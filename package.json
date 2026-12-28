@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "start": "npm run build && node dist/terminal.js",
+    "start": "node dist/main.js",
     "watch": "tsc --watch",
     "serve": "http-server . -p 8080 -c-1"
   },
