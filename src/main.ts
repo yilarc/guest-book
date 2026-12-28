@@ -60,19 +60,20 @@ const entriesContainer = document.querySelector<HTMLUListElement>("#entry-list")
 function createEntryCard(guestbookEntry: GuestbookEntry): HTMLLIElement {
 const entryCard = document.createElement("li");
 
-    entryCard.classList.add("entry-card");
+    entryCard.classList.add("entry-list");
     entryCard.dataset.id = guestbookEntry.id;
 
     const header = document.createElement("div");
-    header.classList.add("entry-header");
+    // header.classList.add("entry-header");
 
     const content = document.createElement("div");
 
     const name = document.createElement("h3");
+    name.classList.add("entry-author");
     name.textContent = guestbookEntry.name;
 
     const message = document.createElement("p");
-    message.classList.add("entry-content");
+    message.classList.add("entry-message");
     message.textContent = guestbookEntry.message;
 
     content.append(name, message);
@@ -119,10 +120,8 @@ function renderEntries (entryList: GuestbookEntry[] = guestbookEntries): void {
 
 }
 
-const firstEntry = createEntry(
-    "Anna", 
-    "Hej!"
-);
+createEntry("Anna", "Hej!");
+createEntry("Erik", "Hur mår alla?");
 
 renderEntries();
 
