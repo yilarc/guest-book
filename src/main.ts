@@ -1,12 +1,13 @@
 // const guestbookForm = document.querySelector<HTMLFormElement>("#guestbook-form");
 // const nameInput = document.querySelector<HTMLInputElement>("#name");
 // const messageInput = document.querySelector<HTMLTextAreaElement>("#message");
-// const entriesContainer = document.querySelector<HTMLUListElement>("#entry-list");
+
+
 export {};
 
 const guestbookEntries: GuestbookEntry[] = [];
 
-type GuestbookEntry = {
+interface GuestbookEntry {
     id: string;
     name: string;
     message: string;
@@ -49,7 +50,19 @@ function createEntry (
     return guestbookEntry;
 }
 
+// Nytt element i html
+const entriesContainer = document.querySelector<HTMLUListElement>("#entry-list");
+    if (!entriesContainer) {
+    throw new Error("Kunde inte hitta #entry-list i DOM:en");
+}
 
+const listItem = document.createElement("li");
+const heading = document.createElement("h3");
+heading.textContent = "Anna";
+listItem.append(heading);
+entriesContainer.append(listItem);
+
+// Skapa, skriva ut
 createEntry("Anna", "Hej!");
 createEntry("Erik", "Hur mår alla?");
 createEntry("   ", "Detta ska inte fungera");
