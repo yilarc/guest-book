@@ -1,6 +1,6 @@
-// const guestbookForm = document.querySelector<HTMLFormElement>("#guestbook-form");
-// const nameInput = document.querySelector<HTMLInputElement>("#name");
-// const messageInput = document.querySelector<HTMLTextAreaElement>("#message");
+const guestbookForm = document.querySelector<HTMLFormElement>("#guestbook-form");
+const nameInput = document.querySelector<HTMLInputElement>("#name");
+const messageInput = document.querySelector<HTMLTextAreaElement>("#message");
 
 
 export {};
@@ -45,7 +45,7 @@ function createEntry (
 
     guestbookEntries.push(guestbookEntry);
 
-    console.log(`${guestbookEntry.name}`)
+    // console.log(guestbookEntry.name, guestbookEntry.message);
 
     return guestbookEntry;
 }
@@ -56,16 +56,76 @@ const entriesContainer = document.querySelector<HTMLUListElement>("#entry-list")
     throw new Error("Kunde inte hitta #entry-list i DOM:en");
 }
 
-const listItem = document.createElement("li");
-const heading = document.createElement("h3");
-heading.textContent = "Anna";
-listItem.append(heading);
-entriesContainer.append(listItem);
+
+function createEntryCard(guestbookEntry: GuestbookEntry): HTMLLIElement {
+const entryCard = document.createElement("li");
+
+    entryCard.classList.add("entry-card");
+    entryCard.dataset.id = guestbookEntry.id;
+
+    const header = document.createElement("div");
+    header.classList.add("entry-header");
+
+    const content = document.createElement("div");
+
+    const name = document.createElement("h3");
+    name.textContent = guestbookEntry.name;
+
+    const message = document.createElement("p");
+    message.classList.add("entry-content");
+    message.textContent = guestbookEntry.message;
+
+    content.append(name, message);
+    header.append(content);
+
+    entryCard.append(header);
+
+    return entryCard;
+
+}
+
+function renderEntries (entryList: GuestbookEntry[] = guestbookEntries): void {
+    const entryListElement = document.querySelector("#entry-list");
+
+    const emptyState = document.querySelector<HTMLElement>("#empty-state");
+
+    if (!entryListElement || !emptyState) {
+        return;
+    }
+
+    entryListElement.replaceChildren();
+
+    emptyState.hidden = entryList.length !== 0;
+
+    entryList.forEach((task) => {
+        const entryCard = createEntryCard(task);
+        entryListElement.append(entryCard);
+    })
+}
+
+const firstEntry = createEntry(
+    "Anna", 
+    "Hej!"
+);
+
+renderEntries();
+
+
+
+
+
+
+
+// const listItem = document.createElement("li");
+// const heading = document.createElement("h3");
+// heading.textContent = "Anna";
+// listItem.append(heading);
+// entriesContainer.append(listItem);
 
 // Skapa, skriva ut
-createEntry("Anna", "Hej!");
-createEntry("Erik", "Hur mår alla?");
-createEntry("   ", "Detta ska inte fungera");
+// createEntry("Anna", "Hej!");
+// createEntry("Erik", "Hur mår alla?");
+// createEntry("   ", "Detta ska inte fungera");
 
-console.log(guestbookEntries);
-console.log(guestbookEntries.length);
+// console.log(guestbookEntries);
+// console.log(guestbookEntries.length);
