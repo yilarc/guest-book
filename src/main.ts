@@ -1,6 +1,6 @@
-const guestbookForm = document.querySelector<HTMLFormElement>("#guestbook-form");
-const nameInput = document.querySelector<HTMLInputElement>("#name");
-const messageInput = document.querySelector<HTMLTextAreaElement>("#message");
+// const guestbookForm = document.querySelector<HTMLFormElement>("#guestbook-form");
+// const nameInput = document.querySelector<HTMLInputElement>("#name");
+// const messageInput = document.querySelector<HTMLTextAreaElement>("#message");
 
 
 export {};
@@ -48,6 +48,12 @@ function createEntry (
     // console.log(guestbookEntry.name, guestbookEntry.message);
 
     return guestbookEntry;
+}
+
+function getEntriesCount(
+    entryList: GuestbookEntry[] = guestbookEntries
+): number {
+    return entryList.length;
 }
 
 // Nytt element i html
@@ -100,18 +106,46 @@ const entryCard = document.createElement("li");
 
 }
 
-function renderEntries (entryList: GuestbookEntry[] = guestbookEntries): void {
-    const entryListElement = document.querySelector("#entry-list");
+function renderEntries (
+    entryList: GuestbookEntry[] = guestbookEntries
+): void {
+    const entryListElement = 
+        document.querySelector("#entry-list");
+        
+    const emptyState = 
+        document.querySelector<HTMLElement>("#empty-state");
 
-    const emptyState = document.querySelector<HTMLElement>("#empty-state");
+        if (!entryListElement || !emptyState) {
+            return;
+        }
 
-    if (!entryListElement || !emptyState) {
-        return;
-    }
+    const entryCountElement =
+        document.querySelector<HTMLElement>("#entry-count");
+    
+        if (!entryListElement || !entryCountElement || !emptyState) {
+            return;
+        }
 
     entryListElement.replaceChildren();
 
-    emptyState.hidden = entryList.length !== 0;
+    const entryCount = getEntriesCount(entryList);
+
+        entryCountElement.textContent =
+            entryCount === 1
+                ? "1"
+                : `${entryCount}`;
+
+        emptyState.hidden = entryCount !== 0;
+
+        if (entryCount === 0) {
+            if (getEntriesCount() === 0) {
+                emptyState.textContent =
+                    "No tasks available.";
+            } else {
+                emptyState.textContent =
+                    "No tasks match your search or filters.";
+            }
+        } 
 
     entryList.forEach((guestbookEntry) => {
         const entryCard = createEntryCard(guestbookEntry);
