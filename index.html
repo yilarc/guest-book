@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guestbook</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="dist/main.js"></script>
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <p class="eyebrow">Leave a little kindness</p>
+            <h1>Guestbook</h1>
+            <p>Leave a message and say hello!</p>
+        </header>
+        <section class="panel" aria-labelledby="form-heading">
+            <h2 id="form-heading">Write a message</h2>
+            <form id="guestbook-form" novalidate>
+                <div class="field">
+                    <label for="name">Your name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required placeholder="Enter your name" aria-describedby="form-error">
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" required placeholder="Write your message..." aria-describedby="form-error"></textarea>
+                </div>
+                <p id="form-error" class="form-error" role="alert"></p>
+                <button class="button button-primary" type="submit">Post message</button>
+            </form>
+        </section>
+        <section class="messages" aria-labelledby="messages-heading">
+            <div class="section-heading">
+                <h2 id="messages-heading">Messages</h2>
+                <p class="count" role="status"><span id="entry-count">0</span> messages</p>
+            </div>
+            <p id="empty-state" class="empty-state">No messages yet. Be the first to say hello!</p>
+            <ul id="entry-list" class="entry-list"></ul>
+        </section>
+    </main>
+</body>
+</html>
