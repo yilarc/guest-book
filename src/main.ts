@@ -80,6 +80,21 @@ const entryCard = document.createElement("li");
 
     entryCard.append(header);
 
+        // Created date
+
+    const createdDate = document.createElement("p");
+
+    createdDate.classList.add("entry-date");
+
+    const formattedDate =
+        new Date(guestbookEntry.createdAt)
+            .toLocaleDateString("sv-SE");
+
+    createdDate.textContent =
+        `Created: ${formattedDate}`;
+
+    entryCard.append(createdDate);
+
     return entryCard;
 
 }
@@ -97,10 +112,11 @@ function renderEntries (entryList: GuestbookEntry[] = guestbookEntries): void {
 
     emptyState.hidden = entryList.length !== 0;
 
-    entryList.forEach((task) => {
-        const entryCard = createEntryCard(task);
+    entryList.forEach((guestbookEntry) => {
+        const entryCard = createEntryCard(guestbookEntry);
         entryListElement.append(entryCard);
     })
+
 }
 
 const firstEntry = createEntry(
