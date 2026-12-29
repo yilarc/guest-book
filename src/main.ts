@@ -53,31 +53,14 @@ function getEntryCount(
     return entryList.length;
 }
 
-// Nytt element i html
-const entriesListElement = document.querySelector<HTMLUListElement>("#entry-list");
-    if (!entriesListElement) {
-    throw new Error("Kunde inte hitta #entry-list i DOM:en");
-}
-        
-const emptyState = 
-    document.querySelector<HTMLElement>("#empty-state");
-
-const entryCountElement =
-    document.querySelector<HTMLElement>("#entry-count");
-
 
 function createEntryElement(guestbookEntry: GuestbookEntry): HTMLLIElement {
 const entryCard = document.createElement("li");
 
-    entryCard.classList.add("entry-list");
+    entryCard.classList.add("entry");
     entryCard.dataset.id = guestbookEntry.id;
 
-    const header = document.createElement("div");
-    // header.classList.add("entry-header");
-
-    const content = document.createElement("div");
-
-    const name = document.createElement("h3");
+    const name = document.createElement("h2");
     name.classList.add("entry-author");
     name.textContent = guestbookEntry.name;
 
@@ -85,12 +68,7 @@ const entryCard = document.createElement("li");
     message.classList.add("entry-message");
     message.textContent = guestbookEntry.message;
 
-    content.append(name, message);
-    header.append(content);
-
-    entryCard.append(header);
-
-        // Created date
+        // Created date 
 
     const createdDate = document.createElement("p");
 
@@ -100,10 +78,9 @@ const entryCard = document.createElement("li");
         new Date(guestbookEntry.createdAt)
             .toLocaleDateString("sv-SE");
 
-    createdDate.textContent =
-        `Created: ${formattedDate}`;
+    createdDate.textContent = `Created: ${formattedDate}`;
 
-    entryCard.append(createdDate);
+    entryCard.append(name, message, createdDate);
 
     return entryCard;
 
@@ -113,6 +90,16 @@ function renderEntries (
     entryList: GuestbookEntry[] = guestbookEntries
 ): void {
         
+    const entriesListElement = document.querySelector<HTMLUListElement>("#entry-list");
+    if (!entriesListElement) {
+    throw new Error("Kunde inte hitta #entry-list i DOM:en");}
+        
+    const emptyState = 
+        document.querySelector<HTMLElement>("#empty-state");
+
+    const entryCountElement =
+        document.querySelector<HTMLElement>("#entry-count");
+
     if (!entriesListElement || !entryCountElement || !emptyState) {
         return;
     }
@@ -121,10 +108,7 @@ function renderEntries (
 
     const entryCount = getEntryCount(entryList);
 
-        entryCountElement.textContent =
-            entryCount === 1
-                ? "1"
-                : `${entryCount}`;
+        entryCountElement.textContent = String(entryCount);
 
         emptyState.hidden = entryCount !== 0;
 
