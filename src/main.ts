@@ -51,15 +51,15 @@ function createEntry (
     return guestbookEntry;
 }
 
-function getEntriesCount(
+function getEntryCount(
     entryList: GuestbookEntry[] = guestbookEntries
 ): number {
     return entryList.length;
 }
 
 // Nytt element i html
-const entryListElement = document.querySelector<HTMLUListElement>("#entry-list");
-    if (!entryListElement) {
+const entriesListElement = document.querySelector<HTMLUListElement>("#entry-list");
+    if (!entriesListElement) {
     throw new Error("Kunde inte hitta #entry-list i DOM:en");
 }
         
@@ -70,7 +70,7 @@ const entryCountElement =
     document.querySelector<HTMLElement>("#entry-count");
 
 
-function createEntryCard(guestbookEntry: GuestbookEntry): HTMLLIElement {
+function createEntryElement(guestbookEntry: GuestbookEntry): HTMLLIElement {
 const entryCard = document.createElement("li");
 
     entryCard.classList.add("entry-list");
@@ -117,13 +117,13 @@ function renderEntries (
     entryList: GuestbookEntry[] = guestbookEntries
 ): void {
         
-    if (!entryListElement || !entryCountElement || !emptyState) {
+    if (!entriesListElement || !entryCountElement || !emptyState) {
         return;
     }
 
-    entryListElement.replaceChildren();
+    entriesListElement.replaceChildren();
 
-    const entryCount = getEntriesCount(entryList);
+    const entryCount = getEntryCount(entryList);
 
         entryCountElement.textContent =
             entryCount === 1
@@ -133,8 +133,8 @@ function renderEntries (
         emptyState.hidden = entryCount !== 0;
 
     entryList.forEach((guestbookEntry) => {
-        const entryCard = createEntryCard(guestbookEntry);
-        entryListElement.append(entryCard);
+        const entryCard = createEntryElement(guestbookEntry);
+        entriesListElement.append(entryCard);
     })
 
 }
