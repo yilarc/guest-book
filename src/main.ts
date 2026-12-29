@@ -1,8 +1,4 @@
-// const guestbookForm = document.querySelector<HTMLFormElement>("#guestbook-form");
-// const nameInput = document.querySelector<HTMLInputElement>("#name");
-// const messageInput = document.querySelector<HTMLTextAreaElement>("#message");
 // export {};
-
 
 
 interface GuestbookEntry {
@@ -140,26 +136,7 @@ function renderEntries (
 }
 
 createEntry("Anna", "Hej!");
-// createEntry("Erik", "Hur mår alla?");
+createEntry("Erik", "Hur mår alla?");
+createEntry("   ", "Detta ska inte fungera");
 
 renderEntries();
-
-
-
-
-
-
-
-// const listItem = document.createElement("li");
-// const heading = document.createElement("h3");
-// heading.textContent = "Anna";
-// listItem.append(heading);
-// entriesContainer.append(listItem);
-
-// Skapa, skriva ut
-// createEntry("Anna", "Hej!");
-// createEntry("Erik", "Hur mår alla?");
-// createEntry("   ", "Detta ska inte fungera");
-
-// console.log(guestbookEntries);
-// console.log(guestbookEntries.length);
