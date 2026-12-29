@@ -1,5 +1,8 @@
 // export {};
 
+// ========================================
+// Types
+// ========================================
 
 interface GuestbookEntry {
     id: string;
@@ -8,8 +11,15 @@ interface GuestbookEntry {
     createdAt: string;
 }
 
+// ========================================
+// Data
+// ========================================
+
 const guestbookEntries: GuestbookEntry[] = [];
 
+// ========================================
+// Application logic
+// ========================================
 
 // Validate entry is not empty
 function validateEntry (
@@ -86,13 +96,16 @@ const entryCard = document.createElement("li");
 
 }
 
+// ========================================
+// Rendering
+// ========================================
+
 function renderEntries (
     entryList: GuestbookEntry[] = guestbookEntries
 ): void {
         
-    const entriesListElement = document.querySelector<HTMLUListElement>("#entry-list");
-    if (!entriesListElement) {
-    throw new Error("Kunde inte hitta #entry-list i DOM:en");}
+    const entriesListElement = 
+        document.querySelector<HTMLUListElement>("#entry-list");
         
     const emptyState = 
         document.querySelector<HTMLElement>("#empty-state");
@@ -101,7 +114,7 @@ function renderEntries (
         document.querySelector<HTMLElement>("#entry-count");
 
     if (!entriesListElement || !entryCountElement || !emptyState) {
-        return;
+        throw new Error("Could not find one or more required elements in the DOM.");
     }
 
     entriesListElement.replaceChildren();
@@ -124,3 +137,51 @@ createEntry("Erik", "Hur mår alla?");
 createEntry("   ", "Detta ska inte fungera");
 
 renderEntries();
+
+// ========================================
+// Event handling
+// ========================================
+
+const guestbookForm =
+    document.querySelector<HTMLFormElement>(
+        "#guestbook-form"
+    );
+
+const nameInput =
+    document.querySelector<HTMLInputElement>(
+        "#name"
+    );
+
+const messageInput =
+    document.querySelector<HTMLTextAreaElement>(
+        "#message"
+    );
+
+
+// Make sure form0 isn't empty
+
+if (!guestbookForm || !nameInput || !messageInput) {
+    throw new Error("Could not find one or more required form elements in the DOM.");
+}
+
+// Form submission
+
+guestbookForm.addEventListener("submit", (event) => {
+        event.preventDefault()
+
+
+    const authorName = nameInput.value;
+    const message = messageInput.value;
+
+    const guestbookEntry = createEntry(
+        authorName,
+        message,
+    );
+
+    if (!guestbookEntry) {
+        return;
+    }
+
+    renderEntries()
+    guestbookForm.reset()
+});
